@@ -7,7 +7,7 @@ The roles come from collections.
 | Service | Play | Hosts |
 | --- | --- | --- |
 | The agent sandbox, the egress boundary of the agent containers | `playbooks/site.yml`, tag `agent_sandbox` | `agent_sandbox_host` |
-| OpenShell, the gateway that runs agent containers behind their network policy | `playbooks/site.yml`, tag `openshell` | `agent_sandbox_host` |
+| OpenShell, a gateway for agent containers; `openshell_enabled` switches it on | `playbooks/site.yml`, tag `openshell` | `agent_sandbox_host` |
 | OpenHands, the agent server and its automations | `playbooks/site.yml`, tag `openhands` | `openhands_host` |
 | The pooled agent guests; tag `agent_guest_pool_return` returns one guest to the pool | `playbooks/site.yml`, tag `agent_guest` | `ai_agent_pool_group` |
 

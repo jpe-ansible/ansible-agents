@@ -25,5 +25,5 @@ agent_sandbox_job_github_write: true
 agent_sandbox_ci_resolver_enabled: true
 agent_sandbox_ci_resolver_shadow: false
 
-# This guest runs the OpenShell gateway.
-openshell_enabled: true
+# The OpenShell gateway is off: its first run installs a backports kernel, and that needs a restart of this guest.
+openshell_enabled: false
