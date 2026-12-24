@@ -1,0 +1,37 @@
+---
+# Loads the published infrastructure inventory and adds the containers and
+# virtual machines this repository works with. Managed hosts never live in the
+# static inventory.
+- name: Load infrastructure inventory
+  hosts: localhost
+  become: false
+  gather_facts: false
+  tags: always
+  vars:
+    ansible_become: false
+    ansible_python_interpreter: auto_silent
+  tasks:
+    - name: Resolve the published inventory
+      ansible.builtin.include_role:
+        name: dryvist.homelab.inventory_resolve
+      vars:
+        inventory_resolve_required_keys: [constants, containers, docker_vms, nodes, domain]
+
+    - name: Add the containers this repository works with
+      ansible.builtin.include_role:
+        name: dryvist.homelab.inventory_resolve
+        tasks_from: add_containers
+      vars:
+        inventory_resolve_container_groups:
+          ai_agent_pool_group: [ai-proxied]
+          # The agent guests reach the internet through it; no play here changes it.
+          squid_group: [squid]
+
+    - name: Add the virtual machines this repository works with
+      ansible.builtin.include_role:
+        name: dryvist.homelab.inventory_resolve
+        tasks_from: add_vms
+      vars:
+        inventory_resolve_vm_groups:
+          agent_sandbox_host: [agent-sandbox]
+          openhands_host: [openhands]
