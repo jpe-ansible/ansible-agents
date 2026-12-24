@@ -1,0 +1,10 @@
+---
+# Every regular VM answers over ssh with this Python interpreter.
+ansible_python_interpreter: /usr/bin/python3
+
+# The first data disk on the guests' SCSI controller holds /var/lib/docker; by-id, never a kernel name.
+github_runner_data_device: "/dev/disk/by-id/scsi-0QEMU_QEMU_HARDDISK_drive-scsi1"
+
+# systemd-resolved keeps retrying after a transient boot failure; the role only daemon-reloads.
+systemd_restart_policy_services:
+  - systemd-resolved

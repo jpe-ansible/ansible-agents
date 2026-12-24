@@ -1,0 +1,58 @@
+---
+# Ingress domain — every Traefik-fronted vhost lives under this name.
+#
+# NOT tofu_data.domain: that is the apex zone, where DHCP guest leases and
+# direct guest FQDNs live. Technitium serves fronted names only under this
+# subdomain, so a fronted URL built from the apex resolves to the bare guest
+# or nowhere at all, silently bypassing TLS and the Authelia gate.
+ingress_domain: "{{ lookup('env', 'PROXMOX_SUBDOMAIN') }}"
+
+# Shared OpenBao client release for agent-based roles. Keep its package version
+# in inventory so role defaults build their URLs without carrying duplicate pins.
+# renovate: datasource=github-releases depName=openbao/openbao
+openbao_client_version: "2.7.3"
+
+# The Vikunja project that holds the OpenHands task queue. The openhands host
+# pulls tasks from it and the vikunja host scopes the openhands agent role to
+# it, so both groups read this one value.
+openhands_vikunja_task_project_id: 90
+
+# The published inventory of the controller, for every value that reads it.
+tofu_data: "{{ hostvars['localhost']['tofu_data'] }}"
+
+# Addresses of the estate's package caches, for every role that hands one to a tool.
+# Each is empty when the inventory declares no such cache.
+
+# devpi serves its PyPI mirror under this path, not at the server root.
+package_cache_pypi_url: >-
+  {{ (tofu_data | default({})).get('cache_proxy_urls', {}).get('pypi_cache', [])
+     | first | default('', true) }}
+package_cache_pypi_index_url: >-
+  {{ (package_cache_pypi_url | regex_replace('/+$', '') ~ '/root/pypi/+simple/')
+     if package_cache_pypi_url else '' }}
+
+# Start labels every AI tool shares. A role adds its own and renders them with
+# dryvist.homelab.otel_resource_attributes, which owns the names and values.
+ai_telemetry_labels:
+  host.name: "{{ inventory_hostname }}"
+  deployment.environment.name: production
+
+# Machine logins the roles take from the settings document.
+agent_settings_names:
+  - OPENBAO_APPROLE_OPEN_LLM_ROLE_ID
+  - OPENBAO_APPROLE_OPEN_LLM_SECRET_ID
+  - OPENBAO_APPROLE_CI_RESOLVER_ROLE_ID
+  - OPENBAO_APPROLE_CI_RESOLVER_SECRET_ID
+  - OPENBAO_APPROLE_OPENHANDS_ROLE_ID
+  - OPENBAO_APPROLE_OPENHANDS_SECRET_ID
+
+# OpenBao domains the roles read.
+agent_secret_domains:
+  # Alert login of the job dispatcher.
+  - name: apps
+    paths:
+      - apps/open-llm
+  # Task queue login of the agent guests.
+  - name: ai-runner
+    paths:
+      - ai/vikunja

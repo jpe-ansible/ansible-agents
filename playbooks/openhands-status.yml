@@ -12,5 +12,5 @@
   tasks:
     - name: Import the openhands automation status tasks
       ansible.builtin.import_role:
-        name: openhands
+        name: jacobpevans.ci.openhands
         tasks_from: automation_status.yml

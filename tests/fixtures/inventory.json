@@ -1,0 +1,19 @@
+{
+  "domain": "example.test",
+  "nodes": { "node-a": { "role": "node-a" } },
+  "constants": { "service_ports": {}, "syslog_ports": {} },
+  "cache_proxy_urls": {
+    "npm_cache": ["http://npm-cache.example.test"],
+    "pypi_cache": ["http://pypi-cache.example.test"]
+  },
+  "containers": {
+    "guest-a": { "vmid": 101, "node": "node-a", "ip": "192.0.2.11", "tags": ["ai-proxied"] },
+    "proxy-a": { "vmid": 102, "node": "node-a", "ip": "192.0.2.12", "tags": ["squid"] },
+    "unrelated": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": [] }
+  },
+  "docker_vms": {
+    "sandbox-a": { "vmid": 201, "node": "node-a", "ip": "192.0.2.21", "tags": ["agent-sandbox"] },
+    "hands-a": { "vmid": 202, "node": "node-a", "ip": "192.0.2.22", "tags": ["openhands"] },
+    "plain-a": { "vmid": 203, "node": "node-a", "ip": "192.0.2.23", "tags": [] }
+  }
+}

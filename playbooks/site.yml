@@ -1,60 +1,144 @@
 ---
-# The headless agent execution plane: the removal of the retired AI job worker, the
-# pooled autonomous agent guests and the opt-in play that returns a guest to
-# the pool. agent-egress.yml configures their proxy before the interactive agents.
-#
-# Split out of site.yml as one unit, the way llm-serving.yml was, to keep that
-# file within its token budget. Order INSIDE this file is load-bearing (the
-# proxy must precede the pooled guests); its position in
-# the overall converge is unchanged: site.yml imports it last, after the
-# orchestration platforms. The interactive agent plane (Hermes, herdr) is
-# agents.yml.
+- name: Load infrastructure inventory
+  ansible.builtin.import_playbook: ../inventory/load_tofu.yml
+
+- name: Configure the baseline of our guests
+  ansible.builtin.import_playbook: jacobpevans.platform.baseline
+  vars:
+    baseline_hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group
+
+- name: Read the private values of our services
+  hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group
+  gather_facts: false
+  tags: always
+  tasks:
+    - name: Read the settings document and our OpenBao domains
+      ansible.builtin.import_tasks: tasks/agent_secrets.yml
 
 # =============================================================================
-# Phase 7: remove the job worker of the retired ai_runner role, with its
-# rendered credentials. A guest without them is unchanged.
+# Agent sandbox egress boundary
+# Internal `agents` docker network + allowlisting CONNECT proxy on the
+# docker-host VM. Agent containers themselves are launched ad hoc by
+# dryvist/nix-agent-sandbox (`agent run --host`), never by Ansible.
 # =============================================================================
 
-- name: Remove the retired AI job worker
-  hosts: ai_runner_group
+- name: Deploy agent sandbox egress boundary
+  hosts: agent_sandbox_host
   become: true
   gather_facts: false
   tags:
-    - ai_runner
-    - agent
-    - ai
+    - agent_sandbox
   tasks:
-    - name: Remove the job worker (isolated — failure does not abort downstream plays)
+    - name: Converge agent_sandbox (isolated — failure does not abort downstream plays)
+      tags:
+        - agent_sandbox
       block:
-        - name: Stop and disable the job worker
-          ansible.builtin.systemd_service:
-            name: ai-job-worker
-            state: stopped
-            enabled: false
-          register: _ai_job_worker_stop
-          failed_when:
-            - _ai_job_worker_stop is failed
-            - "'Could not find the requested service' not in _ai_job_worker_stop.msg | default('')"
-        - name: Remove the job worker's unit, script and rendered credentials
-          ansible.builtin.file:
-            path: "{{ item }}"
-            state: absent
-          loop:
-            - /etc/systemd/system/ai-job-worker.service
-            - /var/lib/ai-runner/ai-job-worker.py
-            - /var/lib/ai-runner/ai-job-worker.env
+        - name: Gather host facts for the service bind address
+          ansible.builtin.include_tasks:
+            file: tasks/gather.yml
+            apply:
+              tags:
+                - agent_sandbox
+          tags:
+            - agent_sandbox
+        - name: Include agent_sandbox role
+          ansible.builtin.include_role:
+            name: jacobpevans.ci.agent_sandbox
+            apply:
+              tags:
+                - agent_sandbox
+          tags:
+            - agent_sandbox
+            - agent_sandbox_credentials
       rescue:
         - name: Record isolated failure and continue
           ansible.builtin.include_tasks: tasks/record_isolated_failure.yml
           vars:
-            _isolated_play_name: ai_runner
+            _isolated_play_name: agent_sandbox
 
 # =============================================================================
-# Phase 7b: Pooled autonomous agent guests (ai-runner-pool-NN, `ai-proxied`).
+# OpenHands
+# The Agent Canvas install, the agent server and the automation service.
+# =============================================================================
+
+- name: Deploy OpenHands
+  hosts: openhands_host
+  become: true
+  gather_facts: false
+  tags:
+    - openhands
+  tasks:
+    - name: Converge openhands (isolated — failure does not abort downstream plays)
+      tags:
+        - openhands
+      block:
+        - name: Gather host facts
+          ansible.builtin.include_tasks:
+            file: tasks/gather.yml
+            apply:
+              tags:
+                - openhands
+          tags:
+            - openhands
+        - name: Include openhands role
+          ansible.builtin.include_role:
+            name: jacobpevans.ci.openhands
+            apply:
+              tags:
+                - openhands
+          tags:
+            - openhands
+      rescue:
+        - name: Record isolated failure and continue
+          ansible.builtin.include_tasks: tasks/record_isolated_failure.yml
+          vars:
+            _isolated_play_name: openhands
+
+# =============================================================================
+# OpenShell gateway
+# Runs agent containers behind a per-container network policy, on the agent
+# sandbox VM.
+# =============================================================================
+
+- name: Deploy the OpenShell gateway
+  hosts: agent_sandbox_host
+  become: true
+  gather_facts: false
+  tags:
+    - openshell
+  tasks:
+    - name: Converge openshell (isolated — failure does not abort downstream plays)
+      tags:
+        - openshell
+      block:
+        - name: Gather host facts for the package and kernel checks
+          ansible.builtin.include_tasks:
+            file: tasks/gather.yml
+            apply:
+              tags:
+                - openshell
+          tags:
+            - openshell
+        - name: Include openshell role
+          ansible.builtin.include_role:
+            name: jacobpevans.ci.openshell
+            apply:
+              tags:
+                - openshell
+          tags:
+            - openshell
+      rescue:
+        - name: Record isolated failure and continue
+          ansible.builtin.include_tasks: tasks/record_isolated_failure.yml
+          vars:
+            _isolated_play_name: openshell
+
+# =============================================================================
+# Pooled autonomous agent guests (tag `ai-proxied`).
 # agent_guest runs jobs from the AI Jobs Vikunja queue: one job per
 # systemd unit under `bao agent` supervision, three CLIs, the
 # nix-ai autonomous config mirror, a clone/gitleaks/PR flow, and per-guest
-# transcript shipping.
+# session log shipping.
 # =============================================================================
 
 - name: Configure pooled autonomous agent guests
@@ -69,10 +153,10 @@
     - name: Converge agent_guest (isolated — failure does not abort downstream plays)
       block:
         - name: Gather facts
-          ansible.builtin.include_tasks: tasks/gather_facts.yml
+          ansible.builtin.include_tasks: tasks/gather.yml
         - name: Include agent_guest role
           ansible.builtin.include_role:
-            name: agent_guest
+            name: jacobpevans.ci.agent_guest
       rescue:
         - name: Record isolated failure and continue
           ansible.builtin.include_tasks: tasks/record_isolated_failure.yml
@@ -95,5 +179,29 @@
   tasks:
     - name: Drain, stop, de-credential and wipe the guest
       ansible.builtin.include_role:
-        name: agent_guest
+        name: jacobpevans.ci.agent_guest
         tasks_from: pool_return.yml
+
+- name: OpenHands automation status (tagged never; runs only with --tags openhands_automation_status)
+  ansible.builtin.import_playbook: openhands-status.yml
+
+- name: Fail the run if any isolated play recorded a failure
+  hosts: localhost
+  gather_facts: false
+  tags:
+    - always
+  tasks:
+    # Failures are recorded host-locally (see tasks/record_isolated_failure.yml
+    # — a shared delegated fact would drop entries when hosts fail
+    # concurrently), so aggregate across every host's hostvars here.
+    - name: Surface isolated play failures
+      vars:
+        _all_isolated_failures: >-
+          {{ groups['all'] | union(['localhost'])
+             | map('extract', hostvars, 'site_isolated_failures')
+             | select('defined') | flatten }}
+      ansible.builtin.fail:
+        msg: >-
+          {{ _all_isolated_failures | length }} isolated play failure(s) —
+          the rest of site.yml still ran: {{ _all_isolated_failures | join('; ') }}
+      when: _all_isolated_failures | length > 0
