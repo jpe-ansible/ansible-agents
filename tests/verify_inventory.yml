@@ -44,3 +44,100 @@
       ansible.builtin.assert:
         that:
           - hostvars['proxy-a'].container_ip == '192.0.2.12'
+
+# Loads the values in the order of a run: role defaults, then all.yml, the group's
+# file and the guest's file. A name that neither a role nor this repository defines stops here.
+- name: Verify that every default and value renders
+  hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group
+  gather_facts: false
+  vars:
+    verified_group: "{{ group_names | intersect(verified_roles.keys() | list) | first }}"
+    # The roles of site.yml, each after the role its metadata pulls in.
+    verified_roles:
+      agent_sandbox_host:
+        - { collection: platform, role: docker_engine }
+        - { collection: ci, role: agent_sandbox }
+        - { collection: ci, role: openshell }
+      openhands_host:
+        - { collection: platform, role: docker_engine }
+        - { collection: ci, role: openhands }
+      ai_agent_pool_group:
+        - { collection: ci, role: agent_guest }
+    # The sample guests have example names, so each group names the guest file it checks.
+    verified_guest_files:
+      agent_sandbox_host: [host_vars/ai-sandbox-01.yml]
+      openhands_host: [host_vars/openhands.yml]
+    verified_files: >-
+      {{ ['group_vars/all.yml', 'group_vars/' ~ verified_group ~ '.yml']
+         + verified_guest_files[verified_group] | default([]) }}
+    verified_collections: >-
+      {{ query('ansible.builtin.config', 'COLLECTIONS_PATHS') | flatten
+         | product(['/ansible_collections/jacobpevans/']) | map('join') | list }}
+    # Rendered only during a run. The first reads the deny rules that the role evaluates.
+    # The next two read an address of the guest, the openhands_node names its processor.
+    verified_at_run_time:
+      - agent_guest_claude_settings
+      - agent_sandbox_zcode_web_bind_address
+      - openhands_conversation_proxy_url
+      - openhands_node_arch
+      - openhands_node_sha256
+      - openhands_node_archive_url
+      - openhands_node_dir
+  tasks:
+    - name: Find the defaults of each role
+      ansible.builtin.set_fact:
+        verified_defaults: >-
+          {{ verified_defaults | default([])
+             + [verified_collections | product([item.collection ~ '/roles/' ~ item.role ~ '/defaults'])
+                | map('join') | select('ansible.builtin.directory') | first] }}
+      loop: "{{ verified_roles[verified_group] }}"
+
+    - name: Read the names of the role defaults
+      ansible.builtin.include_vars:
+        dir: "{{ item }}"
+        name: verified_read
+      loop: "{{ verified_defaults }}"
+      register: verified_default_values
+
+    - name: Read the names of our values
+      ansible.builtin.include_vars:
+        file: "{{ playbook_dir }}/../inventory/{{ item }}"
+        name: verified_read
+      loop: "{{ verified_files }}"
+      register: verified_our_values
+
+    - name: Keep the names
+      ansible.builtin.set_fact:
+        verified_names: >-
+          {{ (verified_default_values.results + verified_our_values.results)
+             | map(attribute='ansible_facts.verified_read') | map('list') | flatten | unique }}
+
+    - name: Load the role defaults
+      ansible.builtin.include_vars:
+        dir: "{{ item }}"
+      loop: "{{ verified_defaults }}"
+
+    - name: Load our values over them
+      ansible.builtin.include_vars:
+        file: "{{ playbook_dir }}/../inventory/{{ item }}"
+      loop: "{{ verified_files }}"
+
+    - name: Render each value
+      ansible.builtin.assert:
+        that: lookup('ansible.builtin.vars', item) | string | length >= 0
+        quiet: true
+      loop: "{{ verified_names | difference(verified_at_run_time) }}"
+      register: verified_values
+      ignore_errors: true
+
+    # The sample has no secrets; the error of a missing one names OpenBao.
+    - name: Require every value that needs no secret
+      ansible.builtin.assert:
+        that: verified_faults | length == 0
+        fail_msg: >-
+          {{ verified_faults | map(attribute='item') | zip(verified_faults | map(attribute='msg'))
+             | map('join', ': ') | list }}
+      vars:
+        verified_faults: >-
+          {{ verified_values.results | selectattr('failed', 'defined') | selectattr('failed')
+             | rejectattr('msg', 'search', 'OpenBao') | list }}

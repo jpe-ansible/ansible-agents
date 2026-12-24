@@ -1,15 +1,25 @@
 {
   "domain": "example.test",
   "nodes": { "node-a": { "role": "node-a" } },
-  "constants": { "service_ports": {}, "syslog_ports": {} },
+  "constants": {
+    "service_ports": { "cribl_s2s": 9997, "squid_proxy": 3128 },
+    "syslog_ports": {},
+    "ai_log_routing": {
+      "claude_code": { "port": 10311 },
+      "codex_cli": { "port": 10312 },
+      "agy_cli": { "port": 10313 }
+    }
+  },
   "cache_proxy_urls": {
     "npm_cache": ["http://npm-cache.example.test"],
-    "pypi_cache": ["http://pypi-cache.example.test"]
+    "pypi_cache": ["http://pypi-cache.example.test"],
+    "raw_cache": ["http://raw-cache.example.test"]
   },
   "containers": {
     "guest-a": { "vmid": 101, "node": "node-a", "ip": "192.0.2.11", "tags": ["ai-proxied"] },
     "proxy-a": { "vmid": 102, "node": "node-a", "ip": "192.0.2.12", "tags": ["squid"] },
     "ingress-a": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "tags": ["traefik"] },
+    "haproxy": { "vmid": 105, "node": "node-a", "ip": "192.0.2.15", "tags": [] },
     "unrelated": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": [] }
   },
   "docker_vms": {
