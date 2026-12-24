@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.2.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.1.3...v0.2.0) (2026-12-24)
+
+
+### Features
+
+* check that every default and value renders ([#10](https://github.com/jpe-ansible/ansible-agents/issues/10)) ([8ad1e81](https://github.com/jpe-ansible/ansible-agents/commit/8ad1e81aac1a5ea9a07c46af0a3397d1169354f3))
+
 ## [0.1.3](https://github.com/jpe-ansible/ansible-agents/compare/v0.1.2...v0.1.3) (2026-12-24)
 
 
