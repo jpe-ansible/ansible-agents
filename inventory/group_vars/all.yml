@@ -36,3 +36,23 @@ package_cache_pypi_index_url: >-
 ai_telemetry_labels:
   host.name: "{{ inventory_hostname }}"
   deployment.environment.name: production
+
+# Machine logins the roles take from the settings document.
+agent_settings_names:
+  - OPENBAO_APPROLE_OPEN_LLM_ROLE_ID
+  - OPENBAO_APPROLE_OPEN_LLM_SECRET_ID
+  - OPENBAO_APPROLE_CI_RESOLVER_ROLE_ID
+  - OPENBAO_APPROLE_CI_RESOLVER_SECRET_ID
+  - OPENBAO_APPROLE_OPENHANDS_ROLE_ID
+  - OPENBAO_APPROLE_OPENHANDS_SECRET_ID
+
+# OpenBao domains the roles read.
+agent_secret_domains:
+  # Alert login of the job dispatcher.
+  - name: apps
+    paths:
+      - apps/open-llm
+  # Task queue login of the agent guests.
+  - name: ai-runner
+    paths:
+      - ai/vikunja

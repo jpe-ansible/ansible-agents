@@ -7,10 +7,16 @@
   vars:
     baseline_hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group
 
-# The values of our services are read here.
+- name: Read the private values of our services
+  hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group
+  gather_facts: false
+  tags: always
+  tasks:
+    - name: Read the settings document and our OpenBao domains
+      ansible.builtin.import_tasks: tasks/agent_secrets.yml
 
 # =============================================================================
-# Phase 7a: Agent Sandbox Egress Boundary
+# Agent sandbox egress boundary
 # Internal `agents` docker network + allowlisting CONNECT proxy on the
 # docker-host VM. Agent containers themselves are launched ad hoc by
 # dryvist/nix-agent-sandbox (`agent run --host`), never by Ansible.
@@ -51,7 +57,7 @@
             _isolated_play_name: agent_sandbox
 
 # =============================================================================
-# Phase 7a-bis: OpenHands
+# OpenHands
 # The Agent Canvas install, the agent server and the automation service.
 # =============================================================================
 
@@ -89,7 +95,7 @@
             _isolated_play_name: openhands
 
 # =============================================================================
-# Phase 7a: OpenShell Gateway
+# OpenShell gateway
 # Runs agent containers behind a per-container network policy, on the agent
 # sandbox VM.
 # =============================================================================
@@ -128,11 +134,11 @@
             _isolated_play_name: openshell
 
 # =============================================================================
-# Phase 7b: Pooled autonomous agent guests (ai-runner-pool-NN, `ai-proxied`).
+# Pooled autonomous agent guests (tag `ai-proxied`).
 # agent_guest runs jobs from the AI Jobs Vikunja queue: one job per
 # systemd unit under `bao agent` supervision, three CLIs, the
 # nix-ai autonomous config mirror, a clone/gitleaks/PR flow, and per-guest
-# transcript shipping.
+# session log shipping.
 # =============================================================================
 
 - name: Configure pooled autonomous agent guests
@@ -173,7 +179,7 @@
   tasks:
     - name: Drain, stop, de-credential and wipe the guest
       ansible.builtin.include_role:
-        name: agent_guest
+        name: jacobpevans.ci.agent_guest
         tasks_from: pool_return.yml
 
 - name: OpenHands automation status (tagged never; runs only with --tags openhands_automation_status)

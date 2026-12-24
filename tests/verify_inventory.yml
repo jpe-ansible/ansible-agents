@@ -1,7 +1,7 @@
 ---
 # The loader gives each play its hosts and the values its roles read.
 #
-# Run (CI does): TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
+# Run (CI does): PROXMOX_SUBDOMAIN=example.test TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
 #   ansible-playbook tests/verify_inventory.yml
 
 - name: Load the sample inventory
@@ -28,7 +28,9 @@
     - name: Require the extra domains, the store version and the package index of the group
       ansible.builtin.assert:
         that:
-          - agent_sandbox_extra_egress_domains | map('trim') | select('eq', '') | list == []
+          - >-
+            agent_sandbox_extra_egress_domains
+            == ['llm.' ~ ingress_domain, 'npm-cache.example.test', 'pypi-cache.example.test']
           - openhands_store_version == openbao_client_version
           - package_cache_pypi_index_url[-19:] == '/root/pypi/+simple/'
           - (openhands_ci_fix_config | from_json)['owners'] is defined

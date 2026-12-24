@@ -50,6 +50,7 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 - `OPENHANDS_VIKUNJA_TASK_REPO_ALLOWLIST`
 - `PROXMOX_SSH_KEY_PATH`
 - `PROXMOX_SUBDOMAIN`
+- `SECRET_STORE_KV_MOUNT`
 - `TOFU_INVENTORY_PATH`
 - `TOFU_INVENTORY_S3_URI`
 - `VIKUNJA_API_TOKEN`
@@ -57,6 +58,8 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 ## Validate
 
 ```sh
-nix develop --command env TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" ansible-playbook tests/verify_inventory.yml
+nix develop --command env PROXMOX_SUBDOMAIN=example.test TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
+  ansible-playbook tests/verify_inventory.yml
+uv run --no-project --with pytest --with ansible-core --with pyyaml python -m pytest tests -q
 nix develop --command pre-commit run --all-files
 ```
