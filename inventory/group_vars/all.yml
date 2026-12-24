@@ -46,6 +46,10 @@ agent_settings_names:
   - OPENBAO_APPROLE_OPENHANDS_ROLE_ID
   - OPENBAO_APPROLE_OPENHANDS_SECRET_ID
 
+# The agent guests run without the task queue while this domain has no login.
+openbao_secrets_optional_domains:
+  - ai-runner
+
 # OpenBao domains the roles read.
 agent_secret_domains:
   # Alert login of the job dispatcher.
