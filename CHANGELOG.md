@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.1.3](https://github.com/jpe-ansible/ansible-agents/compare/v0.1.2...v0.1.3) (2026-12-24)
+
+
+### Bug Fixes
+
+* **ansible:** print the time of each task, bound a hanging one, refuse scripts ([#7](https://github.com/jpe-ansible/ansible-agents/issues/7)) ([d7d60a2](https://github.com/jpe-ansible/ansible-agents/commit/d7d60a2edf7652f4b926602439351af2ce6c0944))
+* **sandbox:** keep the OpenShell gateway switched off ([#8](https://github.com/jpe-ansible/ansible-agents/issues/8)) ([44de3b6](https://github.com/jpe-ansible/ansible-agents/commit/44de3b6e284eff6641a0edcfd5308fa103cf707b))
+
 ## [0.1.2](https://github.com/jpe-ansible/ansible-agents/compare/v0.1.1...v0.1.2) (2026-12-24)
 
 
