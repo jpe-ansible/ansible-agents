@@ -26,6 +26,8 @@
           ai_agent_pool_group: [ai-proxied]
           # The agent guests reach the internet through it; no play here changes it.
           squid_group: [squid]
+          # The sandbox filter lets its web port in from this address only; no play here changes it.
+          traefik_group: [traefik]
 
     - name: Add the virtual machines this repository works with
       ansible.builtin.include_role:
