@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.1.2](https://github.com/jpe-ansible/ansible-agents/compare/v0.1.1...v0.1.2) (2026-12-24)
+
+
+### Bug Fixes
+
+* **agents:** give the sandbox its ingress address and read the deny list over git ([#5](https://github.com/jpe-ansible/ansible-agents/issues/5)) ([4a2bde9](https://github.com/jpe-ansible/ansible-agents/commit/4a2bde90cb9f701de8b32c25b1c027a5a0e2b65d))
+
 ## [0.1.1](https://github.com/jpe-ansible/ansible-agents/compare/v0.1.0...v0.1.1) (2026-12-24)
 
 
