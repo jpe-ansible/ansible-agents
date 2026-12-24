@@ -9,6 +9,7 @@
   "containers": {
     "guest-a": { "vmid": 101, "node": "node-a", "ip": "192.0.2.11", "tags": ["ai-proxied"] },
     "proxy-a": { "vmid": 102, "node": "node-a", "ip": "192.0.2.12", "tags": ["squid"] },
+    "ingress-a": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "tags": ["traefik"] },
     "unrelated": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": [] }
   },
   "docker_vms": {

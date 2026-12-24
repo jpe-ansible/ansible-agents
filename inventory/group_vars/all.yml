@@ -46,6 +46,10 @@ agent_settings_names:
   - OPENBAO_APPROLE_OPENHANDS_ROLE_ID
   - OPENBAO_APPROLE_OPENHANDS_SECRET_ID
 
+# The deny list of the agent guests. Read over git, because GitHub's API answers
+# only 60 requests an hour without a login.
+agent_guest_policy_flake_ref: "git+https://github.com/jpe-nix/nix-ai?ref=refs/tags/v8&shallow=1"
+
 # The agent guests run without the task queue while this domain has no login.
 openbao_secrets_optional_domains:
   - ai-runner

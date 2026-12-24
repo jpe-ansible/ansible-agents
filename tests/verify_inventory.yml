@@ -18,6 +18,7 @@
           - groups.openhands_host == ['hands-a']
           - groups.ai_agent_pool_group == ['guest-a']
           - groups.squid_group == ['proxy-a']
+          - groups.traefik_group == ['ingress-a']
           - "'plain-a' not in groups['all']"
           - "'unrelated' not in groups['all']"
 
