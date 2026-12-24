@@ -21,7 +21,7 @@ collections:
     type: git
     version: v0
 
-  # Only a test reads it: the lifetime of the sandbox logins.
+  # Only a test reads it: the lifetime of the sandbox logins. It has no floating major tag.
   - name: https://github.com/jpe-ansible/ansible-secrets-management.git
     type: git
     version: v0.229.0
