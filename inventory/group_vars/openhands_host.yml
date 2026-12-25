@@ -64,4 +64,4 @@ openhands_vikunja_task_repo_allowlist: "{{ lookup('ansible.builtin.env', 'OPENHA
 # The role writes an LLM profile only when it is missing, so changed settings reach
 # the server under a new name, and the name before it joins the retired ones.
 openhands_vikunja_task_profile: vikunja-coder
-openhands_profiles_absent: [forced-failure-probe, vikunja-task]
+openhands_profiles_absent: [failure-probe, forced-failure-probe, vikunja-task]
