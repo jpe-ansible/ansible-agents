@@ -67,5 +67,14 @@ openhands_vikunja_task_enabled: true
 openhands_vikunja_task_repo_allowlist: "{{ lookup('ansible.builtin.env', 'OPENHANDS_VIKUNJA_TASK_REPO_ALLOWLIST') }}"
 # The role writes an LLM profile only when it is missing, so changed settings reach
 # the server under a new name, and the name before it joins the retired ones.
-openhands_vikunja_task_profile: vikunja-coder
-openhands_profiles_absent: [failure-probe, forced-failure-probe, vikunja-task]
+openhands_vikunja_task_profile: vikunja-coder-xhigh
+openhands_profiles_absent: [failure-probe, forced-failure-probe, vikunja-task, vikunja-coder]
+# The coder works at the highest effort of its model. Only silence ends an answer, after 300 seconds.
+openhands_vikunja_task_llm:
+  reasoning_effort: xhigh
+  # Without this the SDK drops the effort and the thoughts, because a router alias is no model it knows.
+  capability_overrides: {supports_reasoning_effort: true, send_reasoning_content: true}
+  max_output_tokens: 65536
+  stream: true
+  timeout: null
+  stream_idle_timeout: 300
