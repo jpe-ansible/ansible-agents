@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.5.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.4.0...v0.5.0) (2026-12-25)
+
+
+### Features
+
+* **openhands:** run the coder at the highest effort of its model ([#18](https://github.com/jpe-ansible/ansible-agents/issues/18)) ([6e90652](https://github.com/jpe-ansible/ansible-agents/commit/6e90652afc8e4522378ff1c99c61d4c489aa2d96))
+
 ## [0.4.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.3.1...v0.4.0) (2026-12-25)
 
 
