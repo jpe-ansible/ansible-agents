@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.2.0...v0.3.0) (2026-12-25)
+
+
+### Features
+
+* **openhands:** give the coder a profile with the role's current settings ([#12](https://github.com/jpe-ansible/ansible-agents/issues/12)) ([e2e91ae](https://github.com/jpe-ansible/ansible-agents/commit/e2e91aee7641b0e473eb8bb8b8658f8f71c6a09e))
+
 ## [0.2.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.1.3...v0.2.0) (2026-12-24)
 
 
