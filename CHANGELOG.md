@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.3.1](https://github.com/jpe-ansible/ansible-agents/compare/v0.3.0...v0.3.1) (2026-12-25)
+
+
+### Bug Fixes
+
+* **openhands:** retire the forced-failure check's shorter profile name ([#14](https://github.com/jpe-ansible/ansible-agents/issues/14)) ([74e049b](https://github.com/jpe-ansible/ansible-agents/commit/74e049bae68cba7c11f2ef8dad2a518319d02e6e))
+
 ## [0.3.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.2.0...v0.3.0) (2026-12-25)
 
 
