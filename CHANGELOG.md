@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.6.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.5.0...v0.6.0) (2026-12-25)
+
+
+### Features
+
+* **agent-sandbox:** let jobs return a patch instead of publishing ([3babaed](https://github.com/jpe-ansible/ansible-agents/commit/3babaed1ffaf7b17963f44cf0a9f5ecab02fc839))
+* **agent-sandbox:** return the change of a job as a patch ([#21](https://github.com/jpe-ansible/ansible-agents/issues/21)) ([3babaed](https://github.com/jpe-ansible/ansible-agents/commit/3babaed1ffaf7b17963f44cf0a9f5ecab02fc839))
+
 ## [0.5.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.4.0...v0.5.0) (2026-12-25)
 
 
