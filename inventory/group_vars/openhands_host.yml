@@ -10,6 +10,10 @@ agent_sandbox_extra_egress_domains:
        | first | default('', true) | urlsplit('hostname') }}"
   - "{{ hostvars.get('localhost', {}).get('tofu_data', {}).get('cache_proxy_urls', {}).get('pypi_cache', [])
        | first | default('', true) | urlsplit('hostname') }}"
+  # Test tools for conversations: PyPI's own index states the upload times the package age rule
+  # of the conversation image needs.
+  - pypi.org
+  - files.pythonhosted.org
 
 # Launcher key agent. The AppRole secret-zero and the store address come from
 # the same sources the GitHub runner uses. The role reads only these

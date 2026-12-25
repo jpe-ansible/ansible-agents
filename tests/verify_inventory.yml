@@ -31,7 +31,8 @@
         that:
           - >-
             agent_sandbox_extra_egress_domains
-            == ['llm.' ~ ingress_domain, 'npm-cache.example.test', 'pypi-cache.example.test']
+            == ['llm.' ~ ingress_domain, 'npm-cache.example.test', 'pypi-cache.example.test',
+                'pypi.org', 'files.pythonhosted.org']
           - openhands_store_version == openbao_client_version
           - package_cache_pypi_index_url[-19:] == '/root/pypi/+simple/'
           - (openhands_ci_fix_config | from_json)['owners'] is defined
