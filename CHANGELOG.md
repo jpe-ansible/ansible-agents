@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.7.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.6.0...v0.7.0) (2026-12-27)
+
+
+### Features
+
+* **agent_guest:** hand over the admin login of Cribl Edge ([#24](https://github.com/jpe-ansible/ansible-agents/issues/24)) ([468abcf](https://github.com/jpe-ansible/ansible-agents/commit/468abcfc799cbfe385a8ea539fbcd60adb9b8790))
+
 ## [0.6.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.5.0...v0.6.0) (2026-12-25)
 
 
