@@ -61,5 +61,6 @@ role `dryvist.homelab.inventory_resolve` picks each container's connection.
 nix develop --command env PROXMOX_SUBDOMAIN=example.test TOFU_INVENTORY_PATH="$PWD/tests/fixtures/inventory.json" \
   ansible-playbook tests/verify_inventory.yml
 uv run --no-project --with pytest --with ansible-core --with pyyaml python -m pytest tests -q
+nix develop --command ansible-lint
 nix develop --command pre-commit run --all-files
 ```
