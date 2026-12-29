@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.1](https://github.com/jpe-ansible/ansible-agents/compare/v0.10.0...v0.10.1) (2026-12-29)
+
+
+### Bug Fixes
+
+* **herdr:** fetch the published packages of the flake ([#34](https://github.com/jpe-ansible/ansible-agents/issues/34)) ([b093cc9](https://github.com/jpe-ansible/ansible-agents/commit/b093cc93f24a59fd9c9ccadad6e1bdd8f974c9b4))
+
 ## [0.10.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.9.0...v0.10.0) (2026-12-29)
 
 
