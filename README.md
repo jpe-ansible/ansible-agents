@@ -10,6 +10,7 @@ The roles come from collections.
 | OpenShell, a gateway for agent containers; `openshell_enabled` switches it on | `playbooks/site.yml`, tag `openshell` | `agent_sandbox_host` |
 | OpenHands, the agent server and its automations | `playbooks/site.yml`, tag `openhands` | `openhands_host` |
 | The pooled agent guests; tag `agent_guest_pool_return` returns one guest to the pool | `playbooks/site.yml`, tag `agent_guest` | `ai_agent_pool_group` |
+| Package upgrade, one guest after another; it stops at the first that fails | `playbooks/upgrade.yml`, not part of `site.yml` | `ai_agent_pool_group` |
 
 ## Installation
 
