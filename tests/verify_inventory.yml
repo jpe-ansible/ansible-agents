@@ -17,6 +17,7 @@
           - groups.agent_sandbox_host == ['sandbox-a']
           - groups.openhands_host == ['hands-a']
           - groups.ai_agent_pool_group == ['guest-a']
+          - groups.herdr_group == ['herdr-a']
           - groups.squid_group == ['proxy-a']
           - groups.traefik_group == ['ingress-a']
           - "'plain-a' not in groups['all']"
@@ -46,10 +47,20 @@
         that:
           - hostvars['proxy-a'].container_ip == '192.0.2.12'
 
+- name: Verify the values the herdr role reads
+  hosts: herdr_group
+  gather_facts: false
+  tasks:
+    - name: Require the guest as the deployment target while its node opens the connection
+      ansible.builtin.assert:
+        that:
+          - ansible_host == 'node-a.example.test'
+          - nixos_deploy_target == 'root@192.0.2.16'
+
 # Loads the values in the order of a run: role defaults, then all.yml, the group's
 # file and the guest's file. A name that neither a role nor this repository defines stops here.
 - name: Verify that every default and value renders
-  hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group
+  hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group:herdr_group
   gather_facts: false
   vars:
     verified_group: "{{ group_names | intersect(verified_roles.keys() | list) | first }}"
@@ -64,6 +75,9 @@
         - { collection: ci, role: openhands }
       ai_agent_pool_group:
         - { collection: ci, role: agent_guest }
+      herdr_group:
+        - { collection: platform, role: nixos_deploy }
+        - { collection: ci, role: herdr_server }
     # The sample guests have example names, so each group names the guest file it checks.
     verified_guest_files:
       agent_sandbox_host: [host_vars/ai-sandbox-01.yml]
