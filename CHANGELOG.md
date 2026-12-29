@@ -1,5 +1,19 @@
 # Changelog
 
+## [0.9.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.8.0...v0.9.0) (2026-12-29)
+
+
+### Features
+
+* upgrade the packages of our guests with their own playbook ([#31](https://github.com/jpe-ansible/ansible-agents/issues/31)) ([ea86e5c](https://github.com/jpe-ansible/ansible-agents/commit/ea86e5ce6479431eb8cb85911d9fe3f4cb2a8b90))
+
+## [0.8.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.7.0...v0.8.0) (2026-12-29)
+
+
+### Features
+
+* set the git identity of the agent guest ([#29](https://github.com/jpe-ansible/ansible-agents/issues/29)) ([2db231d](https://github.com/jpe-ansible/ansible-agents/commit/2db231dcc5ce06b186a63d6727b5fb5ae0bb3114))
+
 ## [0.7.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.6.0...v0.7.0) (2026-12-27)
 
 

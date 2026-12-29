@@ -1,0 +1,13 @@
+---
+# Upgrades one guest after the other; a guest that fails stops the run.
+# The sandbox and OpenHands machines are not part of it.
+- name: Load infrastructure inventory
+  ansible.builtin.import_playbook: ../inventory/load_tofu.yml
+
+- name: Upgrade the packages of our guests
+  hosts: ai_agent_pool_group
+  become: true
+  gather_facts: false
+  serial: 1
+  roles:
+    - role: jacobpevans.platform.guest_upgrade
