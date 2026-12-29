@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.10.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.9.0...v0.10.0) (2026-12-29)
+
+
+### Features
+
+* deploy the herdr runtime on its NixOS guest ([#28](https://github.com/jpe-ansible/ansible-agents/issues/28)) ([2b65246](https://github.com/jpe-ansible/ansible-agents/commit/2b65246dd9fbfdd926ea256d74cd005383216b90))
+
 ## [0.9.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.8.0...v0.9.0) (2026-12-29)
 
 
