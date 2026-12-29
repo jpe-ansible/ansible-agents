@@ -1,6 +1,8 @@
 ---
 herdr_server_flake_ref: "github:dryvist/nix-ai/v8"
 herdr_server_host_attr: herdr
+# The flake names the package cache its tools are published to.
+nixos_deploy_extra_args: [--accept-flake-config]
 herdr_server_model_base_url: "https://llm.{{ ingress_domain }}/v1"
 
 # The guest's own name. ansible_host names the Proxmox node when the guest
