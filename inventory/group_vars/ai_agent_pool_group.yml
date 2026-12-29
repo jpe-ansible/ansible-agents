@@ -16,3 +16,7 @@
 agent_guest_vikunja_token: >-
   {{ bao_agent_guest_secrets.VIKUNJA_API_TOKEN
      | default(lookup('env', 'VIKUNJA_API_TOKEN'), true) }}
+
+# The guest pushes with a token of this GitHub App, so its commits carry the App's bot account.
+agent_guest_git_user_name: "jacobpevans-claude[bot]"
+agent_guest_git_user_email: "264163489+jacobpevans-claude[bot]@users.noreply.github.com"
