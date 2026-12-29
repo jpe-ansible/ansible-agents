@@ -24,6 +24,7 @@
       vars:
         inventory_resolve_container_groups:
           ai_agent_pool_group: [ai-proxied]
+          herdr_group: [herdr]
           # The agent guests reach the internet through it; no play here changes it.
           squid_group: [squid]
           # The sandbox filter lets its web port in from this address only; no play here changes it.

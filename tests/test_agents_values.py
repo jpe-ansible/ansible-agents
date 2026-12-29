@@ -63,7 +63,7 @@ def test_a_failed_service_is_recorded_and_the_last_play_reports_it():
         for block in play.get("tasks", [])
         if "rescue" in block
     }
-    assert isolated == {"agent_sandbox", "openhands", "openshell", "agent_guest"}
+    assert isolated == {"agent_sandbox", "openhands", "openshell", "agent_guest", "herdr_server"}
     assert plays[-1]["name"] == "Fail the run if any isolated play recorded a failure"
     assert plays[-1]["tags"] == ["always"]
 

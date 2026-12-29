@@ -1,0 +1,10 @@
+---
+herdr_server_flake_ref: "github:dryvist/nix-ai/v8"
+herdr_server_host_attr: herdr
+herdr_server_model_base_url: "https://llm.{{ ingress_domain }}/v1"
+
+# The guest's own name. ansible_host names the Proxmox node when the guest
+# presents no ssh host key, and a deployment must never reach the node.
+nixos_deploy_target: >-
+  root@{{ tofu_data.containers[inventory_hostname].fqdn
+          | default(tofu_data.containers[inventory_hostname].ip, true) }}
