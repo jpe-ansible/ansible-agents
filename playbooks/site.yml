@@ -8,7 +8,7 @@
     baseline_hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group
 
 - name: Read the private values of our services
-  hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group
+  hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group:herdr_group
   gather_facts: false
   tags: always
   tasks:
