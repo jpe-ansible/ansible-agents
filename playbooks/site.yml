@@ -5,7 +5,7 @@
 - name: Configure the baseline of our guests
   ansible.builtin.import_playbook: jacobpevans.platform.baseline
   vars:
-    baseline_hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group:agent_exec_group
+    baseline_hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group:agent_exec_group:herdr_group
 
 - name: Read the private values of our services
   hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group:herdr_group
