@@ -17,6 +17,7 @@
           - groups.agent_sandbox_host == ['sandbox-a']
           - groups.openhands_host == ['hands-a']
           - groups.ai_agent_pool_group == ['guest-a']
+          - groups.ai_runner_group == ['guest-a']
           - groups.agent_exec_group == ['agent-exec-a']
           - groups.herdr_group == ['herdr-a']
           - groups.squid_group == ['proxy-a']
