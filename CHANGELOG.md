@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.10.1...v0.11.0) (2026-12-30)
+
+
+### Features
+
+* add agent-exec runtime play ([#37](https://github.com/jpe-ansible/ansible-agents/issues/37)) ([2de5796](https://github.com/jpe-ansible/ansible-agents/commit/2de5796be3ceca2f9e2872d8c27c1274d55815d3))
+
 ## [0.10.1](https://github.com/jpe-ansible/ansible-agents/compare/v0.10.0...v0.10.1) (2026-12-29)
 
 
