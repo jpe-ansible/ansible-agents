@@ -17,6 +17,7 @@
           - groups.agent_sandbox_host == ['sandbox-a']
           - groups.openhands_host == ['hands-a']
           - groups.ai_agent_pool_group == ['guest-a']
+          - groups.agent_exec_group == ['agent-exec-a']
           - groups.herdr_group == ['herdr-a']
           - groups.squid_group == ['proxy-a']
           - groups.traefik_group == ['ingress-a']
@@ -57,10 +58,22 @@
           - ansible_host == 'node-a.example.test'
           - nixos_deploy_target == 'root@192.0.2.16'
 
+- name: Verify the agent-exec role inputs
+  hosts: agent_exec_group
+  gather_facts: false
+  tasks:
+    - name: Require its endpoints and API key
+      ansible.builtin.assert:
+        that:
+          - agent_exec_otel_endpoint == 'https://otel.' ~ ingress_domain
+          - agent_exec_model_large_base_url == 'https://llm.' ~ ingress_domain ~ '/v1'
+          - agent_exec_model_light_base_url == 'https://llm.' ~ ingress_domain ~ '/v1'
+          - agent_exec_api_key | length > 0
+
 # Loads the values in the order of a run: role defaults, then all.yml, the group's
 # file and the guest's file. A name that neither a role nor this repository defines stops here.
 - name: Verify that every default and value renders
-  hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group:herdr_group
+  hosts: agent_sandbox_host:openhands_host:ai_agent_pool_group:agent_exec_group:herdr_group
   gather_facts: false
   vars:
     verified_group: "{{ group_names | intersect(verified_roles.keys() | list) | first }}"
@@ -73,6 +86,8 @@
       openhands_host:
         - { collection: platform, role: docker_engine }
         - { collection: ci, role: openhands }
+      agent_exec_group:
+        - { collection: ai_apps, role: agent_exec }
       ai_agent_pool_group:
         - { collection: ci, role: agent_guest }
       herdr_group:
@@ -98,6 +113,8 @@
       - openhands_node_sha256
       - openhands_node_archive_url
       - openhands_node_dir
+      # The agent-exec role loads the model registry before evaluating this default.
+      - agent_exec_model_light
   tasks:
     - name: Find the defaults of each role
       ansible.builtin.set_fact:

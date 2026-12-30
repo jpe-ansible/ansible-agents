@@ -1,0 +1,10 @@
+---
+ai_orchestration_ollama_base_url: >-
+  https://llm.{{ ingress_domain or undef('PROXMOX_SUBDOMAIN required') }}/v1
+ai_orchestration_model_large_base_url: >-
+  https://llm.{{ ingress_domain or undef('PROXMOX_SUBDOMAIN required') }}/v1
+agent_exec_api_key: "sk-noauth"
+agent_exec_otel_endpoint: >-
+  https://otel.{{ ingress_domain or undef('PROXMOX_SUBDOMAIN required') }}
+agent_exec_model_large_base_url: "{{ ai_orchestration_model_large_base_url }}"
+agent_exec_model_light_base_url: "{{ ai_orchestration_ollama_base_url }}"
