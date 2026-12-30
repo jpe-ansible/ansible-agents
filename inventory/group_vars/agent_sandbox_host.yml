@@ -1,3 +1,5 @@
 ---
 # Containers and image builds on Docker's default bridge reach only the sandbox proxy.
 agent_sandbox_default_bridge_proxy_enabled: true
+# Sandbox jobs read public source from GitHub itself.
+agent_sandbox_git_mirror_url: https://github.com
