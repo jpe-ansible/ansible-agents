@@ -11,6 +11,7 @@ The roles come from collections.
 | OpenHands, the agent server and its automations | `playbooks/site.yml`, tag `openhands` | `openhands_host` |
 | The pooled agent guests; tag `agent_guest_pool_return` returns one guest to the pool | `playbooks/site.yml`, tag `agent_guest` | `ai_agent_pool_group` |
 | Herdr, the terminal multiplexer of the coding agents, on a NixOS guest | `playbooks/site.yml`, tag `herdr_server` | `herdr_group` |
+| The agent-exec runtime for CrewAI and LangChain | `playbooks/site.yml`, tags `agent_exec` and `ai-orchestration` | `agent_exec_group` |
 | Package upgrade, one guest after another; it stops at the first that fails | `playbooks/upgrade.yml`, not part of `site.yml` | `ai_agent_pool_group` |
 
 ## Installation

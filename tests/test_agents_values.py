@@ -63,7 +63,22 @@ def test_a_failed_service_is_recorded_and_the_last_play_reports_it():
         for block in play.get("tasks", [])
         if "rescue" in block
     }
-    assert isolated == {"agent_sandbox", "openhands", "openshell", "agent_guest", "herdr_server"}
+    assert isolated == {
+        "agent_sandbox",
+        "openhands",
+        "openshell",
+        "agent_guest",
+        "agent_exec",
+        "herdr_server",
+    }
+    agent_exec = next(play for play in plays if play.get("hosts") == "agent_exec_group")
+    assert agent_exec["tags"] == ["agent_exec", "ai-orchestration"]
+    role = agent_exec["tasks"][0]["block"][1]["ansible.builtin.include_role"]["name"]
+    assert role == "jacobpevans.ai_apps.agent_exec"
+    loader = yaml.safe_load((INVENTORY / "load_tofu.yml").read_text(encoding="utf-8"))
+    container_groups = loader[0]["tasks"][1]["vars"]["inventory_resolve_container_groups"]
+    fixture = yaml.safe_load((ROOT / "tests" / "fixtures" / "inventory.json").read_text(encoding="utf-8"))
+    assert container_groups["agent_exec_group"] == fixture["containers"]["agent-exec-a"]["tags"]
     assert plays[-1]["name"] == "Fail the run if any isolated play recorded a failure"
     assert plays[-1]["tags"] == ["always"]
 
