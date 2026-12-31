@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.11.2](https://github.com/jpe-ansible/ansible-agents/compare/v0.11.1...v0.11.2) (2026-12-31)
+
+
+### Bug Fixes
+
+* **ansible:** read host facts in every run ([#41](https://github.com/jpe-ansible/ansible-agents/issues/41)) ([85eb618](https://github.com/jpe-ansible/ansible-agents/commit/85eb618c350ebd334c0d078f3e21b68a467e1570))
+
 ## [0.11.1](https://github.com/jpe-ansible/ansible-agents/compare/v0.11.0...v0.11.1) (2026-12-30)
 
 
