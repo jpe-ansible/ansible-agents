@@ -62,6 +62,7 @@ def test_site_baseline_imports_exact_guest_groups():
         if play.get("ansible.builtin.import_playbook") == "jacobpevans.platform.baseline"
     )
     assert sorted(baseline["vars"]["baseline_hosts"].split(":")) == [
+        "!herdr_group",
         "agent_exec_group",
         "agent_sandbox_host",
         "ai_agent_pool_group",
