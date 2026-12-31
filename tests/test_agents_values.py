@@ -66,7 +66,6 @@ def test_site_baseline_imports_exact_guest_groups():
         "agent_sandbox_host",
         "ai_agent_pool_group",
         "ai_runner_group",
-        "herdr_group",
         "openhands_host",
     ]
 
