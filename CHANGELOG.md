@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.12.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.11.2...v0.12.0) (2026-12-31)
+
+
+### Features
+
+* **baseline:** cover the remaining agent guests ([#39](https://github.com/jpe-ansible/ansible-agents/issues/39)) ([0bce16c](https://github.com/jpe-ansible/ansible-agents/commit/0bce16cb538ddaa1f66fc8f9f62b8bbc94c8fc2d))
+
 ## [0.11.2](https://github.com/jpe-ansible/ansible-agents/compare/v0.11.1...v0.11.2) (2026-12-31)
 
 
