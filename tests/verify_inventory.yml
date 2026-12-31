@@ -17,12 +17,18 @@
           - groups.agent_sandbox_host == ['sandbox-a']
           - groups.openhands_host == ['hands-a']
           - groups.ai_agent_pool_group == ['guest-a']
+          - groups.ai_runner_group | sort == ['herdr-a', 'runner-a']
+          - >-
+            query('ansible.builtin.inventory_hostnames', site_plays[1].vars.baseline_hosts) | sort
+            == ['agent-exec-a', 'guest-a', 'hands-a', 'runner-a', 'sandbox-a']
           - groups.agent_exec_group == ['agent-exec-a']
           - groups.herdr_group == ['herdr-a']
           - groups.squid_group == ['proxy-a']
           - groups.traefik_group == ['ingress-a']
           - "'plain-a' not in groups['all']"
           - "'unrelated' not in groups['all']"
+      vars:
+        site_plays: "{{ lookup('ansible.builtin.file', playbook_dir ~ '/../playbooks/site.yml') | from_yaml }}"
 
 - name: Verify the values the agent sandbox and OpenHands roles read
   hosts: openhands_host

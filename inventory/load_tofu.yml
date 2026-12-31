@@ -26,6 +26,8 @@
           ai_agent_pool_group: [ai-proxied]
           agent_exec_group: [agent-exec]
           herdr_group: [herdr]
+          # For the baseline alone.
+          ai_runner_group: [ai-runner]
           # The agent guests reach the internet through it; no play here changes it.
           squid_group: [squid]
           # The sandbox filter lets its web port in from this address only; no play here changes it.

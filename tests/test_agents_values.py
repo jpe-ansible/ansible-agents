@@ -55,6 +55,22 @@ def test_the_sandbox_hosts_publish_the_proxy_and_the_guest_takes_the_allowlist_c
     assert all(line.startswith("ssh-ed25519 ") for line in authorized)
 
 
+def test_site_baseline_imports_exact_guest_groups():
+    plays = yaml.safe_load((ROOT / "playbooks" / "site.yml").read_text(encoding="utf-8"))
+    baseline = next(
+        play for play in plays
+        if play.get("ansible.builtin.import_playbook") == "jacobpevans.platform.baseline"
+    )
+    assert sorted(baseline["vars"]["baseline_hosts"].split(":")) == [
+        "!herdr_group",
+        "agent_exec_group",
+        "agent_sandbox_host",
+        "ai_agent_pool_group",
+        "ai_runner_group",
+        "openhands_host",
+    ]
+
+
 def test_a_failed_service_is_recorded_and_the_last_play_reports_it():
     plays = yaml.safe_load((ROOT / "playbooks" / "site.yml").read_text(encoding="utf-8"))
     isolated = {

@@ -19,7 +19,8 @@
     "guest-a": { "vmid": 101, "node": "node-a", "ip": "192.0.2.11", "tags": ["ai-proxied"] },
     "proxy-a": { "vmid": 102, "node": "node-a", "ip": "192.0.2.12", "tags": ["squid"] },
     "ingress-a": { "vmid": 104, "node": "node-a", "ip": "192.0.2.14", "tags": ["traefik"] },
-    "herdr-a": { "vmid": 106, "node": "node-a", "ip": "192.0.2.16", "tags": ["herdr"] },
+    "herdr-a": { "vmid": 106, "node": "node-a", "ip": "192.0.2.16", "tags": ["herdr", "ai-runner"] },
+    "runner-a": { "vmid": 108, "node": "node-a", "ip": "192.0.2.18", "tags": ["ai-runner"] },
     "agent-exec-a": { "vmid": 107, "node": "node-a", "ip": "192.0.2.17", "tags": ["agent-exec"] },
     "haproxy": { "vmid": 105, "node": "node-a", "ip": "192.0.2.15", "tags": [] },
     "unrelated": { "vmid": 103, "node": "node-a", "ip": "192.0.2.13", "tags": [] }
