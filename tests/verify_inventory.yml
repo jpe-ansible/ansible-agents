@@ -113,6 +113,7 @@
     # The next two read an address of the guest, the openhands_node names its processor.
     verified_at_run_time:
       - agent_guest_claude_settings
+      - agent_sandbox_opencode_context_tokens
       - agent_sandbox_zcode_web_bind_address
       - openhands_conversation_proxy_url
       - openhands_node_arch
