@@ -13,6 +13,7 @@
   tags: always
   tasks:
     - name: Read the settings document and our OpenBao domains
+      when: ansible_run_tags | difference(['baseline']) | length > 0
       ansible.builtin.import_tasks: tasks/agent_secrets.yml
 
 # =============================================================================
