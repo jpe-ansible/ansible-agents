@@ -69,6 +69,12 @@ def test_site_baseline_imports_exact_guest_groups():
         "ai_runner_group",
         "openhands_host",
     ]
+    secrets = next(
+        play for play in plays if play["name"] == "Read the private values of our services"
+    )
+    assert secrets["tasks"][0]["when"] == (
+        "ansible_run_tags | difference(['baseline']) | length > 0"
+    )
 
 
 def test_a_failed_service_is_recorded_and_the_last_play_reports_it():
