@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.1](https://github.com/jpe-ansible/ansible-agents/compare/v0.13.0...v0.13.1) (2027-01-02)
+
+
+### Performance Improvements
+
+* **site:** read no secrets in a baseline-only run ([#47](https://github.com/jpe-ansible/ansible-agents/issues/47)) ([69dc496](https://github.com/jpe-ansible/ansible-agents/commit/69dc496a712d262796bde535a7d525bf2bc57bed))
+
 ## [0.13.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.12.0...v0.13.0) (2027-01-02)
 
 
