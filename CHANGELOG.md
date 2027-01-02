@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.13.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.12.0...v0.13.0) (2027-01-02)
+
+
+### Features
+
+* **agent-sandbox:** open the coding jobs for the work loop's certificate ([#45](https://github.com/jpe-ansible/ansible-agents/issues/45)) ([be77610](https://github.com/jpe-ansible/ansible-agents/commit/be776109fdc241d3a02860721569910b89ba9b87))
+
 ## [0.12.0](https://github.com/jpe-ansible/ansible-agents/compare/v0.11.2...v0.12.0) (2026-12-31)
 
 
