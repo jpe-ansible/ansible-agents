@@ -3,3 +3,11 @@
 agent_sandbox_default_bridge_proxy_enabled: true
 # Sandbox jobs read public source from GitHub itself.
 agent_sandbox_git_mirror_url: https://github.com
+# A job gets the compaction share of the widest window that the router offers for medium.
+agent_sandbox_opencode_context_tokens: >-
+  {{ (lookup('ansible.builtin.url', 'https://llm.' ~ ingress_domain ~ '/model_group/info?model_group=medium',
+             headers={'Authorization': 'Bearer ' ~
+                      hostvars['localhost'].openbao_secrets_by_domain['apps'].sandbox_agent_local_router_llm_router_key},
+             split_lines=false) | from_json).data | map(attribute='max_input_tokens') | select('number') | first
+     | ansible.builtin.mandatory('The router reports no context window for medium.')
+     | jpe_ansible.llm_serving.llm_compaction_tokens }}

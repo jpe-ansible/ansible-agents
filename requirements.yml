@@ -21,6 +21,11 @@ collections:
     type: git
     version: v0
 
+  # The filter that returns the tokens at which a session is compacted.
+  - name: https://github.com/jpe-ansible/ansible-collection-llm-serving.git
+    type: git
+    version: v0
+
   # The guest baseline.
   - name: https://github.com/jpe-ansible/ansible-collection-platform.git
     type: git

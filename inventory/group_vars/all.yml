@@ -56,11 +56,12 @@ openbao_secrets_optional_domains:
 
 # OpenBao domains the roles read.
 agent_secret_domains:
-  # Alert login of the job dispatcher, and the Cribl Edge login of the agent guests.
+  # Alert login of the job dispatcher, Cribl Edge login of the agent guests, router keys of the jobs.
   - name: apps
     paths:
       - apps/open-llm
       - apps/agent-guest-edge
+      - apps/sandbox-agent-router
   # Task queue login of the agent guests.
   - name: ai-runner
     paths:
